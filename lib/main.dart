@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+
+void main(){
+  runApp(Listado());
+}
+
+class Listado extends StatelessWidget {
+  const Listado({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: "To do app",
+      home: TodoList(),
+    );
+  }
+}
+
+class TodoList extends StatefulWidget {
+  const TodoList({super.key});
+
+  @override
+  State<TodoList> createState() => _TodoListState();
+}
+
+class _TodoListState extends State<TodoList> {
+
+  final List<String> _items = ["lavar", "Corre", "Comer", "prueba"];
+
+  final TextEditingController _controller = TextEditingController();
+
+  void _addItem(){
+
+    final text = _controller.text.trim();
+
+    if(text.isEmpty) return;
+    setState(() {
+      _items.add(text);
+      _controller.clear();
+    });
+
+  }
+  
+
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Listado"),
+      ),
+
+      body: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                controller: _controller,
+                decoration: const InputDecoration(
+                  labelText: "Agregar nueva tarea!",
+                  border: OutlineInputBorder()
+                  ),
+                  onSubmitted: (_) => _addItem(),
+                ),  
+            ),
+            const SizedBox(width:8.0),
+            ElevatedButton(onPressed: _addItem, child: const Text("Añadir")
+              ),
+            ],
+
+          ),
+
+          Expanded(child: 
+                ListView.builder(
+                  itemCount: _items.length,
+                  itemBuilder: (context, index) {
+                    return ListTile(
+                      title: Text(_items[index]),
+                    );
+                  },
+                 ),
+          
+          ),
+        ],
+      )
+
+    );
+  }
+}
