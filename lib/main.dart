@@ -40,6 +40,14 @@ class _TodoListState extends State<TodoList> {
     });
 
   }
+
+
+  void _removeItem(int index) {
+      setState(() {
+        _items.removeAt(index);
+      });
+  }
+
   
 
 
@@ -77,10 +85,25 @@ class _TodoListState extends State<TodoList> {
                 ListView.builder(
                   itemCount: _items.length,
                   itemBuilder: (context, index) {
-                    return ListTile(
-                      title: Text(_items[index]),
+                    return Dismissible(
+                      key: ValueKey(_items[index] ),
+                      direction: DismissDirection.endToStart,
+                      onDismissed: (_)=> _removeItem(index),
+                      background: Container(
+                        color: Colors.red,
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.only(right: 20),
+                        child: const Icon(Icons.delete, color: Colors.white),
+                      ),
+                      child: ListTile(
+                            title: Text(_items[index]),
+                      ),
                     );
                   },
+
+                  
+
+
                  ),
           
           ),
