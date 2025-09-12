@@ -48,6 +48,39 @@ class _TodoListState extends State<TodoList> {
       });
   }
 
+
+  Future <void>_editItem(int index) async{
+    final controller = TextEditingController(text: _items[index]);
+
+    final newText = await showDialog<String>(
+      context: context, 
+      builder: (context) => AlertDialog(
+        title: const Text("Editar Elemento"),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          onSubmitted: (value) => Navigator.of(context).pop(value) ,
+        ),
+        actions: [
+          TextButton(
+            onPressed: ()=> Navigator.of(context).pop(),
+            child: const Text("Cancelar")
+            ),
+          
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: const Text("Guardar")
+          )
+        ],
+      )
+    );
+    if(newText != null && newText.isNotEmpty){
+      setState(() {
+        _items[index] = newText;
+      });
+    }
+  }
+
   
 
 
@@ -97,6 +130,7 @@ class _TodoListState extends State<TodoList> {
                       ),
                       child: ListTile(
                             title: Text(_items[index]),
+                            onTap: () => _editItem(index),
                       ),
                     );
                   },
